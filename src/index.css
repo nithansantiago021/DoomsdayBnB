@@ -92,3 +92,21 @@ body {
 input[type=range] {
   accent-color: #ff6b1a;
 }
+
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+  #map {
+    height: 270px;
+  }
+  #hazard-hud {
+    max-width: 210px;
+    font-size: 10px;
+    padding: 8px 10px;
+  }
+  .font-drip {
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+}

@@ -4,6 +4,8 @@
 
 **Built for Kiroween 2026 — Costume Contest category.**
 
+https://nithansantiago021.github.io/DoomsdayBnB/
+
 DoomsdayBnB dresses IPCC AR6 / CMIP6 climate science in the skin of a haunted vacation-booking platform. Where Airbnb shows you ratings and amenities, DoomsdayBnB shows you projected temperature anomalies, GDP destruction, biodiversity collapse, and a post-booking Survival Charter — all rendered in a deep obsidian, pumpkin-ember, and spectral-violet aesthetic that shifts progressively toward crimson as the scenario worsens. It is equal parts satirical UX experiment and legitimate climate-data explorer, covering all four IPCC AR6 SSP pathways across 2030, 2050, and 2100 for 173 countries.
 
 ---
@@ -311,38 +313,13 @@ Any `[WARN]` lines indicate source files that have drifted past 200 lines. No `[
 
 ---
 
-## GitHub Pages Deployment
-
-The repository includes a GitHub Actions workflow at `.github/workflows/deploy.yml` that deploys automatically on every push to `main`.
-
-**Workflow steps:**
-1. Checkout repository (`actions/checkout@v4`)
-2. Set up Node.js 20 with npm cache (`actions/setup-node@v4`)
-3. `npm ci` — reproducible dependency install
-4. `npm run build` — TypeScript check + Vite production bundle to `dist/`
-5. Configure GitHub Pages (`actions/configure-pages@v4`)
-6. Upload `dist/` as Pages artifact (`actions/upload-pages-artifact@v3`)
-7. Deploy (`actions/deploy-pages@v4`)
-
-**Required repository configuration:**
-
-1. Go to **Settings → Pages** in your GitHub repository.
-2. Under *Source*, select **GitHub Actions**.
-3. Push to `main` — the workflow will run and publish the site.
-
-The deployed URL will be `https://<your-username>.github.io/DoomsdayBnB/`.
-
-You can also trigger a deployment manually from the **Actions** tab using the `workflow_dispatch` event.
-
----
-
 ## Data Sources & License
 
 ### Climate data
 
 The metrics in `public/data/global_ssp.json` are framed on:
 
-- **IPCC Sixth Assessment Report (AR6), Working Group I** — *Climate Change 2021: The Physical Science Basis*, Table SPM.1: assessed global surface temperature change under the five illustrative scenarios (SSP1-2.6, SSP2-4.5, SSP3-7.0, SSP4-6.0, SSP5-8.5).
+- **IPCC Sixth Assessment Report (AR6), Working Group I** — *Climate Change 2021: The Physical Science Basis*, Table SPM.1: assessed global surface temperature change under the core illustrative scenarios (`SSP1-2.6`, `SSP2-4.5`, `SSP3-7.0`, `SSP5-8.5` from the five AR6 WGI scenarios `SSP1-1.9` through `SSP5-8.5`).
 - **CMIP6 Scenario Matrix** — O'Neill et al. (2016), *The Scenario Model Intercomparison Project (ScenarioMIP) for CMIP6*, Geoscientific Model Development.
 - **IPCC AR6 Working Group II** — *Impacts, Adaptation and Vulnerability*, for biome-level hazard regimes, biodiversity loss projections, and adaptation precedents.
 - **IPCC AR6 Working Group III** — *Mitigation of Climate Change*, Chapter 6, for the grid-decarbonisation mandates embedded in the Survival Charter.
