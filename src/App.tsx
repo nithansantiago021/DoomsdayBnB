@@ -53,7 +53,7 @@ export default function App() {
 
   // ── Fetch dataset on mount ────────────────────────────────────────────────
   useEffect(() => {
-    fetch("/data/global_ssp.json")
+    fetch(`${import.meta.env.BASE_URL}data/global_ssp.json`)
       .then((r) => r.json())
       .then((data: DatasetRoot) => {
         setDataset(data);
