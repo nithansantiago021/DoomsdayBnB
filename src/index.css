@@ -1,0 +1,11 @@
+@import "leaflet/dist/leaflet.css";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #08060c;
+  color: #f8fafc;
+}
