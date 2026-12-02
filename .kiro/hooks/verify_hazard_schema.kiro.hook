@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "name": "Verify Hazard Schema & Module Size",
+  "description": "Validates global_ssp.json hazard_profile fields and checks that src TypeScript modules stay within the 150-180 line readability target.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "public/data/global_ssp.json",
+      "src/**/*.ts",
+      "src/**/*.tsx"
+    ]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "node scripts/verify_project.mjs"
+  }
+}
