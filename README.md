@@ -20,9 +20,7 @@ DoomsdayBnB dresses IPCC AR6 / CMIP6 climate science in the skin of a haunted va
    - [Post-Booking Survival Charter](#post-booking-survival-charter)
 3. [Tech Stack & Architecture](#tech-stack--architecture)
 4. [Kiro Spec-Driven Development Workflow](#kiro-spec-driven-development-workflow)
-5. [Local Setup, Build & Verification](#local-setup-build--verification)
-6. [GitHub Pages Deployment](#github-pages-deployment)
-7. [Data Sources & License](#data-sources--license)
+5. [Data Sources & License](#data-sources--license)
 
 ---
 
@@ -148,7 +146,7 @@ DoomsdayBnB/
 │   ├── utils/
 │   │   ├── theme.ts                # applyWarmingTheme(), haversineKm()
 │   │   │                           # SSP_WARMTH weights, SSP_FOOTPRINT_MULT,
-│   │   │                           # GLOBAL_GMST = 6371 km
+│   │   │                           # GLOBAL_GMST, EARTH_RADIUS_KM = 6371
 │   │   └── hazard_canvas.ts        # startHazardOverlay() — rAF render loop,
 │   │                               # particle pool (MAX_PARTICLES = 110),
 │   │                               # drawMonsoonCyclone / drawHurricaneTornado /
@@ -278,41 +276,6 @@ A file-edit hook that fires `node scripts/verify_project.mjs` whenever `public/d
 
 ---
 
-## Local Setup, Build & Verification
-
-**Prerequisites:** Node.js 18+ and npm.
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/<your-username>/DoomsdayBnB.git
-cd DoomsdayBnB
-
-# 2. Install dependencies
-npm install
-
-# 3. Start the development server (hot-reload, served at http://localhost:5173/DoomsdayBnB/)
-npm run dev
-
-# 4. Build the production bundle (TypeScript check → Vite bundle → dist/)
-npm run build
-
-# 5. Preview the production build locally
-npx vite preview
-
-# 6. Validate the dataset schema and check module sizes
-node scripts/verify_project.mjs
-```
-
-Expected output from `verify_project.mjs` on a clean repo:
-
-```
-OK: Verified 173 countries in global_ssp.json.
-```
-
-Any `[WARN]` lines indicate source files that have drifted past 200 lines. No `[WARN]` output means all modules are within the readability target. Any thrown `Error` indicates a broken data contract — the specific country and missing field are reported in the message.
-
----
-
 ## Data Sources & License
 
 ### Climate data
@@ -332,10 +295,25 @@ Country-level temperature anomalies are expressed relative to the **1850–1900 
 
 This project is released under the **MIT License**. See `LICENSE` for the full terms.
 
-The dataset (`public/data/global_ssp.json`) is provided for educational and demonstration purposes. The underlying IPCC reports are freely available at [ipcc.ch](https://www.ipcc.ch). Natural Earth geometry data is in the public domain.
+The dataset (`public/data/global_ssp.json`) is provided for demonstration purposes. The underlying IPCC reports are freely available at [ipcc.ch](https://www.ipcc.ch). Natural Earth geometry data is in the public domain.
 
 ---
 
+### AI Assistance & Editorial Note
+
+Parts of this repository's documentation, boilerplate, and data-modeling structure were generated with AI assistance and have not been exhaustively line-by-line proofread prior to the submission deadline. All scenario figures in `public/data/global_ssp.json` are illustrative projections framed around IPCC AR6 / CMIP6 concepts rather than raw climate-model output, and should be independently verified before any analytical or policy use.
+
+---
+
+### Scientific & Geospatial Simplifications Disclaimer
+
+`DoomsdayBnB` is a speculative design and educational visualization prototype built for the **Kiroween 2026 Costume Contest**, not an operational climate or disaster-forecasting model. In addition to illustrative scenario scaling, the dataset and canvas renderer intentionally use simplified heuristic rules that introduce known scientific inaccuracies:
+
+- **Latitude & Cyclone Belt Simplifications:** Hazard regimes (`monsoon_cyclone`, `hurricane_tornado`, `heat_wildfire`, `hail_alpine`) are assigned per country centroid rather than gridded atmospheric fields. As a result, cyclone or tornado animations may appear in latitudes or regions (including low-latitude/near-equatorial zones or broad continental centroids) where tropical cyclogenesis or tornadic activity is physically rare or absent due to weak Coriolis forcing or local synoptic conditions.
+- **Centroid-Level Aggregation:** Country-wide temperature anomalies, coastal surge rings, and biodiversity loss bars collapse vast sub-national climate gradients (e.g., coastal vs. interior, alpine vs. lowland) into single national figures.
+- **Stylized Economic & Health Metrics:** Monthly life-sustenance surcharges, per-capita carbon footprints, and physiological/epigenetic summaries are narrative abstractions framed around IPCC AR6 / NGFS concepts rather than peer-reviewed econometric or clinical outputs.
+
+---
 <p align="center">
   <em>Built with 🎃 for Kiroween 2026 — Costume Contest</em><br>
   <em>Spec-driven by <a href="https://kiro.dev">Kiro</a> · Powered by IPCC AR6 / CMIP6 SSP science</em>
